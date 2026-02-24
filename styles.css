@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        font-family: 'Inter', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .font-display {
+        font-family: 'Nunito', sans-serif;
+    }
+}
+
+@layer components {
+    .btn-primary {
+        @apply bg-gray-900 text-white px-8 py-4 rounded-full font-medium transition shadow-lg hover:-translate-y-1 hover:shadow-xl hover:bg-gray-800 focus:outline-none focus:ring-4 focus:ring-gray-300 active:scale-95;
+    }
+
+    .btn-secondary {
+        @apply border-2 border-gray-900 text-gray-900 px-8 py-4 rounded-full font-medium transition hover:-translate-y-1 hover:bg-gray-900 hover:text-white hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-gray-300 active:scale-95;
+    }
+
+    .btn-buy {
+        @apply w-full bg-gray-900 text-white py-3 flex justify-center items-center rounded-full text-sm font-bold transition hover:bg-gray-800 hover:shadow-md active:scale-95;
+    }
+
+    .card-product {
+        @apply min-w-[280px] bg-white rounded-[2rem] p-6 shadow-sm transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 snap-center flex flex-col;
+    }
+}
+
+/* 3D Carousel Perspective Container */
+.preserve-3d {
+    transform-style: preserve-3d;
+    perspective: 1200px;
+}
+
+/* Core Carousel Transition States */
+.carousel-active {
+    /* Front and center, full scale, fully opaque */
+    transform: translate(-50%, -50%) translateZ(50px) scale(1);
+    opacity: 1;
+    z-index: 30;
+    pointer-events: auto;
+}
+
+.carousel-next {
+    /* Centered but pushed far into the background, scaled down to 0.8 */
+    transform: translate(-50%, -55%) translateZ(-400px) scale(0.8);
+    opacity: 0.3;
+    z-index: 20;
+    pointer-events: none;
+    filter: blur(2px);
+}
+
+.carousel-hidden-left {
+    /* Exiting towards the camera and left, fading out */
+    transform: translate(-100%, -50%) translateZ(200px) scale(1.2);
+    opacity: 0;
+    z-index: 40;
+    /* Passes OVER the active element as it exits */
+    pointer-events: none;
+}
+
+.carousel-hidden-right {
+    /* Waiting in the deep background queue */
+    transform: translate(-50%, -60%) translateZ(-800px) scale(0.5);
+    opacity: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+
+/* Custom Utilities for Wavy Separators */
+.wave-divider {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.wave-divider svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 100px;
+}
+
+@media (min-width: 768px) {
+    .wave-divider svg {
+        height: 150px;
+    }
+}
+
+.wave-top {
+    top: 0;
+    transform: translateY(-99%);
+}
+
+.wave-bottom {
+    bottom: 0;
+    transform: translateY(99%);
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+.animate-float-slow {
+    animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-medium {
+    animation: float 5s ease-in-out infinite;
+}
+
+.animate-float-fast {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* FAQ Interactions */
+.faq-accordion {
+    transition: all 0.3s ease;
+}
+
+.faq-accordion .arrow {
+    transition: transform 0.3s ease;
+}
+
+.faq-accordion.active .arrow {
+    transform: rotate(90deg);
+}
+
+/* Colors specifically mapping to the Tailwind config in HTML */
+.bg-sky {
+    background-color: #BAE6FD !important;
+}
+
+.bg-mint {
+    background-color: #A7F3D0 !important;
+}
+
+.bg-coral {
+    background-color: #FECDD3 !important;
+}
+
+.bg-beige {
+    background-color: #FEF3C7 !important;
+}

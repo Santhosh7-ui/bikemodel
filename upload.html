@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Bike | RideCo</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800;900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#121212',
+                        accent: '#4B6BF5' // A sleek blue for form accents
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-darkbg text-white min-h-screen flex items-center justify-center p-6 antialiased">
+
+    <div class="w-full max-w-xl bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[2rem] shadow-2xl">
+
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-display font-black tracking-tight mb-2">Configure Showcase</h1>
+            <p class="text-gray-400 font-medium">Enter product details and upload transparent PNGs.</p>
+        </div>
+
+        <form id="upload-form" class="space-y-6">
+
+            <!-- Primary Name -->
+            <div>
+                <label class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wider">Primary Name (e.g.
+                    DRONE)</label>
+                <input type="text" id="primary-name" required placeholder="Enter model family..."
+                    class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition">
+            </div>
+
+            <!-- Subtitle -->
+            <div>
+                <label class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wider">Secondary Name (e.g.
+                    MINI)</label>
+                <input type="text" id="secondary-name" required placeholder="Enter sub-model..."
+                    class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition">
+            </div>
+
+            <!-- Specs (Optional) -->
+            <div>
+                <label class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wider">Specifications
+                    (Optional)</label>
+                <textarea id="specs" rows="2" placeholder="Ultra-lightweight alloy, 30-min flight time..."
+                    class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition"></textarea>
+            </div>
+
+            <!-- Images -->
+            <div>
+                <label class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wider">Upload Product Images
+                    (Max 5)</label>
+                <div
+                    class="relative w-full border-2 border-dashed border-white/20 rounded-xl p-8 text-center hover:bg-white/5 hover:border-accent transition cursor-pointer group">
+                    <input type="file" id="bike-images" accept="image/*" multiple required
+                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                    <svg class="w-8 h-8 mx-auto text-gray-400 group-hover:text-accent transition transform group-hover:scale-110 mb-3"
+                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                    </svg>
+                    <p class="text-sm text-gray-400"><span class="text-accent font-bold">Select files</span> or drag and
+                        drop</p>
+                    <p class="text-xs text-gray-500 mt-1" id="file-count">Transparent PNGs recommended</p>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" id="submit-btn"
+                class="w-full bg-accent text-white font-bold text-lg py-4 rounded-xl mt-4 hover:bg-blue-600 transition shadow-[0_0_20px_rgba(75,107,245,0.3)] active:scale-95 flex items-center justify-center">
+                <span>Launch Showcase</span>
+            </button>
+
+        </form>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('bike-images');
+        const fileCountText = document.getElementById('file-count');
+        const form = document.getElementById('upload-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        // Display selected file count
+        fileInput.addEventListener('change', (e) => {
+            const count = e.target.files.length;
+            if (count > 0) {
+                fileCountText.innerHTML = `<span class="text-white font-bold">${count} image(s) selected</span>`;
+            } else {
+                fileCountText.innerText = 'Transparent PNGs recommended';
+            }
+        });
+
+        // Handle Form Submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const primaryName = document.getElementById('primary-name').value;
+            const secondaryName = document.getElementById('secondary-name').value;
+            const specs = document.getElementById('specs').value;
+            const files = fileInput.files;
+
+            if (files.length === 0) {
+                alert("Please select at least one image.");
+                return;
+            }
+            submitBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Processing...';
+            submitBtn.disabled = true;
+
+            // Reading files into Base64 array
+            const base64Images = [];
+
+            if (files.length > 0) {
+                const readFile = (file) => {
+                    return new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = (event) => resolve(event.target.result);
+                        reader.onerror = (error) => reject(error);
+                        reader.readAsDataURL(file);
+                    });
+                };
+
+                for (let i = 0; i < files.length; i++) {
+                    try {
+                        const dataUrl = await readFile(files[i]);
+                        base64Images.push(dataUrl);
+                    } catch (err) {
+                        console.error("Error reading file", err);
+                    }
+                }
+
+                // Save to Session Storage
+                sessionStorage.setItem('sc_images', JSON.stringify(base64Images));
+            }
+
+            sessionStorage.setItem('sc_primary', primaryName || 'DRONE');
+            sessionStorage.setItem('sc_secondary', secondaryName || 'MINI');
+            sessionStorage.setItem('sc_specs', specs);
+
+            // Redirect to Landing Page
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>
