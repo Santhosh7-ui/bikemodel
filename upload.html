@@ -4,157 +4,1212 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Upload Bike | RideCo</title>
+    <title>Configure Showcase | RideCo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800;900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800;900&display=swap"
         rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Nunito', 'sans-serif'],
-                    },
-                    colors: {
-                        darkbg: '#121212',
-                        accent: '#4B6BF5' // A sleek blue for form accents
-                    }
-                }
+    <!-- Color Thief for dominant color extraction -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg1: #1e3a2f;
+            --bg2: #2d5c47;
+            --accent: #a7f3d0;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.14);
+            --text: #fff;
+            --text-muted: rgba(255, 255, 255, 0.5);
+            --transition-bg: background 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            overflow-y: auto;
+        }
+
+        /* ── Dynamic Gradient Background ───────────────── */
+        body {
+            background: radial-gradient(ellipse at 20% 50%, var(--bg1) 0%, var(--bg2) 60%, #0a0a0a 100%);
+            transition: var(--transition-bg);
+            position: relative;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating blob decorations */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            pointer-events: none;
+            transition: background 1.2s ease;
+            z-index: 0;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            top: -120px;
+            left: -120px;
+            background: var(--bg1);
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -80px;
+            right: 10%;
+            background: var(--bg2);
+            animation: blob-float 8s ease-in-out infinite;
+        }
+
+        .blob-3 {
+            width: 280px;
+            height: 280px;
+            top: 30%;
+            right: 20%;
+            background: rgba(167, 243, 208, 0.3);
+            animation: blob-float 11s ease-in-out infinite reverse;
+        }
+
+        @keyframes blob-float {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-30px) scale(1.05);
             }
         }
-    </script>
+
+        /* ── Main Layout ────────────────────────────────── */
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* ── Glassmorphism Card ──────────────────────────── */
+        .showcase-card {
+            width: 100%;
+            max-width: 1060px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(32px) saturate(1.5);
+            -webkit-backdrop-filter: blur(32px) saturate(1.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            box-shadow:
+                0 32px 80px rgba(0, 0, 0, 0.45),
+                0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+                0 1px 0 rgba(255, 255, 255, 0.18) inset;
+            opacity: 0;
+            transform: scale(0.94) translateY(20px);
+            animation: card-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+        }
+
+        @keyframes card-enter {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* ── LEFT: Form Panel ───────────────────────────── */
+        .form-panel {
+            padding: 36px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: 1px solid var(--glass-border);
+            position: relative;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .brand-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: #0f0f0f;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.8s ease;
+        }
+
+        .brand-name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .form-headline {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 6px;
+        }
+
+        .form-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+            padding: 13px 16px;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.10);
+            box-shadow: 0 0 0 3px rgba(167, 243, 208, 0.12);
+        }
+
+        .form-textarea {
+            resize: none;
+            height: 72px;
+        }
+
+        /* Upload Area */
+        .upload-zone {
+            position: relative;
+            border: 2px dashed rgba(255, 255, 255, 0.18);
+            border-radius: 1rem;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s, background 0.3s;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.drag-over {
+            border-color: var(--accent);
+            background: rgba(167, 243, 208, 0.05);
+        }
+
+        .upload-zone input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .upload-icon {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto 8px;
+            opacity: 0.5;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .upload-zone:hover .upload-icon {
+            opacity: 1;
+            transform: translateY(-3px);
+        }
+
+        .upload-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .upload-text span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .upload-count {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            margin-top: 4px;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            background: var(--accent);
+            color: #0f0f0f;
+            border: none;
+            border-radius: 1rem;
+            padding: 13px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s, background 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 14px;
+            box-shadow: 0 8px 30px rgba(167, 243, 208, 0.25);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(167, 243, 208, 0.35);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.97);
+        }
+
+        .btn-submit svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ── RIGHT: Showcase Panel ──────────────────────── */
+        .showcase-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 32px;
+            overflow: hidden;
+        }
+
+        /* Decorative circle glow behind images */
+        .showcase-glow {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(167, 243, 208, 0.15) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            transition: background 1s ease;
+        }
+
+        /* Image stage */
+        .image-stage {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
+        }
+
+        /* Each product image slot */
+        .product-img-slot {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: none;
+        }
+
+        .product-img-slot img {
+            max-width: 85%;
+            max-height: 280px;
+            object-fit: contain;
+            filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.5));
+            transform-origin: center bottom;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* Slide states */
+        .product-img-slot.state-center {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            z-index: 3;
+            animation: slide-bounce-in 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .product-img-slot.state-exit-left {
+            opacity: 0;
+            transform: translateX(-130%) scale(0.8);
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.4, 0, 1, 1);
+            z-index: 2;
+        }
+
+        .product-img-slot.state-exit-right {
+            opacity: 0;
+            transform: translateX(130%) scale(0.8);
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.4, 0, 1, 1);
+            z-index: 2;
+        }
+
+        .product-img-slot.state-hidden {
+            opacity: 0;
+            transform: translateX(0) scale(0.7);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .product-img-slot.state-enter-right {
+            opacity: 0;
+            transform: translateX(130%) scale(0.85);
+        }
+
+        .product-img-slot.state-enter-left {
+            opacity: 0;
+            transform: translateX(-130%) scale(0.85);
+        }
+
+        @keyframes slide-bounce-in {
+            0% {
+                opacity: 0;
+                transform: translateX(var(--enter-from, 100%)) scale(0.85);
+            }
+
+            60% {
+                opacity: 1;
+                transform: translateX(-4%) scale(1.03);
+            }
+
+            80% {
+                transform: translateX(2%) scale(0.99);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        /* Empty placeholder */
+        .stage-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            opacity: 0.35;
+            user-select: none;
+        }
+
+        .stage-placeholder svg {
+            width: 64px;
+            height: 64px;
+        }
+
+        .stage-placeholder p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Floating secondary images (small) */
+        .secondary-images {
+            position: absolute;
+            bottom: 12px;
+            right: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .secondary-thumb {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .secondary-thumb:hover {
+            transform: scale(1.12) translateX(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 4px 20px rgba(167, 243, 208, 0.2);
+        }
+
+        .secondary-thumb.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(167, 243, 208, 0.25);
+        }
+
+        .secondary-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ── Navigation Arrows ──────────────────────────── */
+        .nav-arrows {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 28px;
+        }
+
+        .nav-dot-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .nav-dot.active {
+            background: var(--accent);
+            transform: scale(1.4);
+            box-shadow: 0 0 8px rgba(167, 243, 208, 0.5);
+        }
+
+        .arrow-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, border-color 0.3s, box-shadow 0.3s;
+            flex-shrink: 0;
+        }
+
+        .arrow-btn:hover {
+            transform: scale(1.12);
+            background: rgba(167, 243, 208, 0.15);
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(167, 243, 208, 0.2);
+        }
+
+        .arrow-btn:active {
+            transform: scale(0.92);
+        }
+
+        .arrow-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ── Meta info under image ─────────────────────── */
+        .image-meta {
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        .image-meta-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            min-height: 1.8rem;
+        }
+
+        .image-meta-name.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .image-meta-count {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+        }
+
+        /* ── Divider Tag ────────────────────────────────── */
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(167, 243, 208, 0.1);
+            border: 1px solid rgba(167, 243, 208, 0.2);
+            border-radius: 100px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .section-tag-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.7);
+            }
+        }
+
+        /* ── Loading Spinner ────────────────────────────── */
+        .spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(15, 15, 15, 0.3);
+            border-top-color: #0f0f0f;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ── Responsive ─────────────────────────────────── */
+        @media (max-width: 720px) {
+            .showcase-card {
+                grid-template-columns: 1fr;
+                border-radius: 1.5rem;
+                overflow-y: auto;
+                max-height: 92vh;
+            }
+
+            .form-panel {
+                border-right: none;
+                border-bottom: 1px solid var(--glass-border);
+                padding: 36px 28px;
+            }
+
+            .showcase-panel {
+                padding: 32px 24px;
+            }
+
+            html,
+            body {
+                overflow: auto;
+            }
+        }
+
+        /* ── Wave bottom detail ─────────────────────────── */
+        .wave-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 90px;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0.1;
+        }
+    </style>
 </head>
 
-<body class="bg-darkbg text-white min-h-screen flex items-center justify-center p-6 antialiased">
+<body>
+    <!-- Blobs -->
+    <div class="blob blob-1" id="blob1"></div>
+    <div class="blob blob-2" id="blob2"></div>
+    <div class="blob blob-3" id="blob3"></div>
 
-    <div class="w-full max-w-xl bg-white/5 backdrop-blur-xl border border-white/10 p-10 rounded-[2rem] shadow-2xl">
+    <div class="page-wrapper">
+        <div class="showcase-card">
 
-        <div class="text-center mb-10">
-            <h1 class="text-4xl font-display font-black tracking-tight mb-2">Configure Showcase</h1>
-            <p class="text-gray-400 font-medium">Enter product details and upload transparent PNGs.</p>
-        </div>
+            <!-- ── LEFT: Form ────────────────────────── -->
+            <div class="form-panel">
+                <div>
+                    <div class="brand-badge">
+                        <div class="brand-dot" id="brand-dot">B</div>
+                        <span class="brand-name">RideCo</span>
+                    </div>
 
-        <form id="upload-form" class="space-y-6">
+                    <div class="section-tag">
+                        <span class="section-tag-dot"></span>
+                        New Showcase
+                    </div>
 
-            <!-- Primary Name -->
-            <div>
-                <label class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wider">Primary Name (e.g.
-                    DRONE)</label>
-                <input type="text" id="primary-name" required placeholder="Enter model family..."
-                    class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition">
-            </div>
+                    <h1 class="form-headline">Configure<br>Your Bike</h1>
+                    <p class="form-sub">Upload images and details to build your premium product showcase.</p>
 
-            <!-- Subtitle -->
-            <div>
-                <label class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wider">Secondary Name (e.g.
-                    MINI)</label>
-                <input type="text" id="secondary-name" required placeholder="Enter sub-model..."
-                    class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition">
-            </div>
+                    <form id="upload-form">
+                        <div class="form-group">
+                            <label class="form-label" for="primary-name">Model Family Name</label>
+                            <input class="form-input" type="text" id="primary-name"
+                                placeholder="e.g. TITAN, VORTEX, DRONE…" required autocomplete="off">
+                        </div>
 
-            <!-- Specs (Optional) -->
-            <div>
-                <label class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wider">Specifications
-                    (Optional)</label>
-                <textarea id="specs" rows="2" placeholder="Ultra-lightweight alloy, 30-min flight time..."
-                    class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent transition"></textarea>
-            </div>
+                        <div class="form-group">
+                            <label class="form-label" for="secondary-name">Sub-Model / Edition</label>
+                            <input class="form-input" type="text" id="secondary-name"
+                                placeholder="e.g. SPORT, LITE, PRO…" autocomplete="off">
+                        </div>
 
-            <!-- Images -->
-            <div>
-                <label class="block text-sm font-bold text-gray-300 mb-2 uppercase tracking-wider">Upload Product Images
-                    (Max 5)</label>
-                <div
-                    class="relative w-full border-2 border-dashed border-white/20 rounded-xl p-8 text-center hover:bg-white/5 hover:border-accent transition cursor-pointer group">
-                    <input type="file" id="bike-images" accept="image/*" multiple required
-                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
-                    <svg class="w-8 h-8 mx-auto text-gray-400 group-hover:text-accent transition transform group-hover:scale-110 mb-3"
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
-                    </svg>
-                    <p class="text-sm text-gray-400"><span class="text-accent font-bold">Select files</span> or drag and
-                        drop</p>
-                    <p class="text-xs text-gray-500 mt-1" id="file-count">Transparent PNGs recommended</p>
+                        <div class="form-group">
+                            <label class="form-label" for="tagline">Hero Tagline (3 lines)</label>
+                            <textarea class="form-textarea" id="tagline" placeholder="Power.
+Precision.
+Performance."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="specs">Key Specifications</label>
+                            <textarea class="form-textarea" id="specs"
+                                placeholder="e.g. 21-speed Shimano · Carbon fork · 8.4 kg frame…"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Product Images (1–6)</label>
+                            <div class="upload-zone" id="upload-zone">
+                                <input type="file" id="bike-images" accept="image/*" multiple>
+                                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                                </svg>
+                                <p class="upload-text"><span>Select files</span> or drag and drop</p>
+                                <p class="upload-count" id="file-count">Transparent PNGs recommended for best results
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit" id="submit-btn">
+                            <span id="btn-label">Launch Showcase</span>
+                            <div class="spinner" id="btn-spinner"></div>
+                            <svg id="btn-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </form>
                 </div>
             </div>
 
-            <!-- Submit -->
-            <button type="submit" id="submit-btn"
-                class="w-full bg-accent text-white font-bold text-lg py-4 rounded-xl mt-4 hover:bg-blue-600 transition shadow-[0_0_20px_rgba(75,107,245,0.3)] active:scale-95 flex items-center justify-center">
-                <span>Launch Showcase</span>
-            </button>
+            <!-- ── RIGHT: Showcase ───────────────────── -->
+            <div class="showcase-panel" id="showcase-panel">
+                <!-- Glow -->
+                <div class="showcase-glow" id="showcase-glow"></div>
 
-        </form>
+                <!-- Meta label -->
+                <div class="image-meta">
+                    <div class="image-meta-name" id="meta-name">Your Bike</div>
+                    <div class="image-meta-count" id="meta-count"></div>
+                </div>
+
+                <!-- Image stage -->
+                <div class="image-stage" id="image-stage">
+                    <!-- Placeholder shown before upload -->
+                    <div class="stage-placeholder" id="stage-placeholder">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        <p>Upload your bike images<br>to see them here</p>
+                    </div>
+                </div>
+
+                <!-- Thumbnails -->
+                <div class="secondary-images" id="secondary-images"></div>
+
+                <!-- Navigation -->
+                <div class="nav-arrows" id="nav-arrows" style="display:none">
+                    <button class="arrow-btn" id="arrow-left" aria-label="Previous">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+
+                    <div class="nav-dot-row" id="nav-dots"></div>
+
+                    <button class="arrow-btn" id="arrow-right" aria-label="Next">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Wave bottom decoration -->
+                <div class="wave-bottom">
+                    <svg viewBox="0 0 1200 90" preserveAspectRatio="none" fill="white"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,60 C200,90 400,30 600,60 C800,90 1000,30 1200,60 L1200,90 L0,90 Z" />
+                    </svg>
+                </div>
+            </div>
+
+        </div>
     </div>
 
     <script>
-        const fileInput = document.getElementById('bike-images');
-        const fileCountText = document.getElementById('file-count');
-        const form = document.getElementById('upload-form');
-        const submitBtn = document.getElementById('submit-btn');
+        (() => {
+            'use strict';
 
-        // Display selected file count
-        fileInput.addEventListener('change', (e) => {
-            const count = e.target.files.length;
-            if (count > 0) {
-                fileCountText.innerHTML = `<span class="text-white font-bold">${count} image(s) selected</span>`;
-            } else {
-                fileCountText.innerText = 'Transparent PNGs recommended';
-            }
-        });
+            /* ── State ─────────────────────────────────── */
+            let images = [];       // base64 data URLs
+            let currentIndex = 0;
+            let isAnimating = false;
+            const colorThief = new ColorThief();
+            const imgCache = {};   // pre-loaded Image objects for color extraction
 
-        // Handle Form Submission
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
+            /* ── DOM refs ──────────────────────────────── */
+            const form = document.getElementById('upload-form');
+            const fileInput = document.getElementById('bike-images');
+            const uploadZone = document.getElementById('upload-zone');
+            const fileCount = document.getElementById('file-count');
+            const submitBtn = document.getElementById('submit-btn');
+            const btnLabel = document.getElementById('btn-label');
+            const btnSpinner = document.getElementById('btn-spinner');
+            const btnArrow = document.getElementById('btn-arrow');
+            const imageStage = document.getElementById('image-stage');
+            const placeholder = document.getElementById('stage-placeholder');
+            const navArrows = document.getElementById('nav-arrows');
+            const arrowLeft = document.getElementById('arrow-left');
+            const arrowRight = document.getElementById('arrow-right');
+            const navDots = document.getElementById('nav-dots');
+            const metaName = document.getElementById('meta-name');
+            const metaCount = document.getElementById('meta-count');
+            const secondaryImgs = document.getElementById('secondary-images');
+            const primaryInput = document.getElementById('primary-name');
+            const blob1 = document.getElementById('blob1');
+            const blob2 = document.getElementById('blob2');
+            const blob3 = document.getElementById('blob3');
 
-            const primaryName = document.getElementById('primary-name').value;
-            const secondaryName = document.getElementById('secondary-name').value;
-            const specs = document.getElementById('specs').value;
-            const files = fileInput.files;
+            /* ── Pre-populate from localStorage ────────── */
+            (function restoreFromStorage() {
+                try {
+                    const storedPrimary = localStorage.getItem('sc_primary');
+                    const storedSecondary = localStorage.getItem('sc_secondary');
+                    const storedTagline = localStorage.getItem('sc_tagline');
+                    const storedSpecs = localStorage.getItem('sc_specs');
+                    const storedImages = JSON.parse(localStorage.getItem('sc_images') || 'null');
 
-            if (files.length === 0) {
-                alert("Please select at least one image.");
-                return;
-            }
-            submitBtn.innerHTML = '<svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Processing...';
-            submitBtn.disabled = true;
+                    if (storedPrimary) document.getElementById('primary-name').value = storedPrimary;
+                    if (storedSecondary) document.getElementById('secondary-name').value = storedSecondary;
+                    if (storedTagline) document.getElementById('tagline').value = storedTagline;
+                    if (storedSpecs) document.getElementById('specs').value = storedSpecs;
 
-            // Reading files into Base64 array
-            const base64Images = [];
+                    // Restore images into the showcase panel if they are base64 (not remote URLs)
+                    if (storedImages && storedImages.length > 0) {
+                        const base64Images = storedImages.filter(src => src.startsWith('data:'));
+                        if (base64Images.length > 0) {
+                            images = base64Images;
+                            currentIndex = 0;
+                            placeholder.style.display = 'none';
+                            fileCount.textContent = `${base64Images.length} image(s) loaded from last session`;
+                            renderStage();
+                            renderThumbnails();
+                            renderDots();
+                            navArrows.style.display = images.length > 1 ? 'flex' : 'none';
 
-            if (files.length > 0) {
-                const readFile = (file) => {
-                    return new Promise((resolve, reject) => {
-                        const reader = new FileReader();
-                        reader.onload = (event) => resolve(event.target.result);
-                        reader.onerror = (error) => reject(error);
-                        reader.readAsDataURL(file);
-                    });
-                };
-
-                for (let i = 0; i < files.length; i++) {
-                    try {
-                        const dataUrl = await readFile(files[i]);
-                        base64Images.push(dataUrl);
-                    } catch (err) {
-                        console.error("Error reading file", err);
+                            // Pre-load for color thief
+                            images.forEach((src, i) => {
+                                const img = new Image();
+                                img.crossOrigin = 'Anonymous';
+                                img.onload = () => {
+                                    imgCache[i] = img;
+                                    if (i === currentIndex) applyColor(i);
+                                };
+                                img.src = src;
+                            });
+                        } else {
+                            // Remote URLs: just show count and a note
+                            fileCount.textContent = 'Using default images (upload new ones to replace)';
+                        }
                     }
+
+                    // Update meta name if primary is set
+                    if (storedPrimary) updateMeta(currentIndex);
+
+                } catch (e) {
+                    console.warn('Restore from storage failed:', e);
+                }
+            })();
+
+            /* ── Drag & Drop ───────────────────────────── */
+            uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('drag-over'); });
+            uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('drag-over'));
+            uploadZone.addEventListener('drop', e => {
+                e.preventDefault();
+                uploadZone.classList.remove('drag-over');
+                handleFiles(e.dataTransfer.files);
+            });
+
+            fileInput.addEventListener('change', e => handleFiles(e.target.files));
+
+            async function handleFiles(files) {
+                if (!files || files.length === 0) return;
+                const limited = Array.from(files).slice(0, 6);
+                fileCount.textContent = `${limited.length} image(s) selected`;
+
+                const readers = limited.map(f => new Promise((res, rej) => {
+                    const r = new FileReader();
+                    r.onload = ev => res(ev.target.result);
+                    r.onerror = rej;
+                    r.readAsDataURL(f);
+                }));
+
+                try {
+                    const loaded = await Promise.all(readers);
+                    images = loaded;
+                    currentIndex = 0;
+                    placeholder.style.display = 'none';
+                    renderStage();
+                    renderThumbnails();
+                    renderDots();
+                    navArrows.style.display = images.length > 1 ? 'flex' : 'none';
+
+                    // Pre-load image objects for color thief
+                    images.forEach((src, i) => {
+                        const img = new Image();
+                        img.crossOrigin = 'Anonymous';
+                        img.onload = () => {
+                            imgCache[i] = img;
+                            if (i === currentIndex) applyColor(i);
+                        };
+                        img.src = src;
+                    });
+                } catch (e) {
+                    console.error('File read error', e);
+                }
+            }
+
+            /* ── Stage Rendering ───────────────────────── */
+            function renderStage(direction = null, incoming = currentIndex) {
+                // Clear existing slots except placeholder
+                const existingSlots = imageStage.querySelectorAll('.product-img-slot');
+
+                if (existingSlots.length > 0 && direction) {
+                    // Animate out existing
+                    existingSlots.forEach(slot => {
+                        slot.classList.remove('state-center');
+                        slot.classList.add(direction === 'right' ? 'state-exit-left' : 'state-exit-right');
+                        slot.addEventListener('transitionend', () => slot.remove(), { once: true });
+                    });
+                } else {
+                    existingSlots.forEach(s => s.remove());
                 }
 
-                // Save to Session Storage
-                sessionStorage.setItem('sc_images', JSON.stringify(base64Images));
+                if (images.length === 0) return;
+
+                // Create new slot
+                const slot = document.createElement('div');
+                slot.className = 'product-img-slot';
+
+                const img = document.createElement('img');
+                img.src = images[incoming];
+                img.alt = primaryInput.value || 'Bike';
+                img.draggable = false;
+                slot.appendChild(img);
+
+                // Set enter direction for bounce animation
+                if (direction) {
+                    slot.style.setProperty('--enter-from', direction === 'right' ? '100%' : '-100%');
+                } else {
+                    slot.style.setProperty('--enter-from', '60px');
+                }
+
+                slot.classList.add('state-center');
+                imageStage.appendChild(slot);
+
+                // Floating hover effect on mouse move over panel
+                slot.addEventListener('mousemove', e => {
+                    const rect = slot.getBoundingClientRect();
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+                    const dx = (e.clientX - cx) / (rect.width / 2);
+                    const dy = (e.clientY - cy) / (rect.height / 2);
+                    img.style.transform = `rotateX(${-dy * 8}deg) rotateY(${dx * 10}deg) scale(1.04)`;
+                });
+                slot.addEventListener('mouseleave', () => {
+                    img.style.transform = '';
+                });
+
+                // Update meta
+                updateMeta(incoming);
             }
 
-            sessionStorage.setItem('sc_primary', primaryName || 'DRONE');
-            sessionStorage.setItem('sc_secondary', secondaryName || 'MINI');
-            sessionStorage.setItem('sc_specs', specs);
+            function updateMeta(index) {
+                // Animate out then in
+                metaName.classList.remove('visible');
+                setTimeout(() => {
+                    const name = primaryInput.value.trim() || 'Bike';
+                    metaName.textContent = name;
+                    metaName.classList.add('visible');
+                }, 200);
 
-            // Redirect to Landing Page
-            window.location.href = 'index.html';
-        });
+                if (images.length > 1) {
+                    metaCount.textContent = `${index + 1} / ${images.length}`;
+                } else {
+                    metaCount.textContent = '';
+                }
+            }
+
+            /* ── Thumbnails ────────────────────────────── */
+            function renderThumbnails() {
+                secondaryImgs.innerHTML = '';
+                images.forEach((src, i) => {
+                    const thumb = document.createElement('div');
+                    thumb.className = 'secondary-thumb' + (i === currentIndex ? ' active' : '');
+                    thumb.title = `View image ${i + 1}`;
+
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = `Bike ${i + 1}`;
+                    thumb.appendChild(img);
+
+                    thumb.addEventListener('click', () => {
+                        if (i === currentIndex || isAnimating) return;
+                        const dir = i > currentIndex ? 'right' : 'left';
+                        currentIndex = i;
+                        transition(dir);
+                    });
+                    secondaryImgs.appendChild(thumb);
+                });
+            }
+
+            function updateThumbs() {
+                secondaryImgs.querySelectorAll('.secondary-thumb').forEach((t, i) => {
+                    t.classList.toggle('active', i === currentIndex);
+                });
+            }
+
+            /* ── Nav Dots ──────────────────────────────── */
+            function renderDots() {
+                navDots.innerHTML = '';
+                images.forEach((_, i) => {
+                    const dot = document.createElement('div');
+                    dot.className = 'nav-dot' + (i === currentIndex ? ' active' : '');
+                    dot.addEventListener('click', () => {
+                        if (i === currentIndex || isAnimating) return;
+                        const dir = i > currentIndex ? 'right' : 'left';
+                        currentIndex = i;
+                        transition(dir);
+                    });
+                    navDots.appendChild(dot);
+                });
+            }
+
+            function updateDots() {
+                navDots.querySelectorAll('.nav-dot').forEach((d, i) => {
+                    d.classList.toggle('active', i === currentIndex);
+                });
+            }
+
+            /* ── Slide Transition ──────────────────────── */
+            function transition(direction) {
+                if (isAnimating) return;
+                isAnimating = true;
+
+                renderStage(direction, currentIndex);
+                updateDots();
+                updateThumbs();
+                applyColor(currentIndex);
+
+                setTimeout(() => { isAnimating = false; }, 700);
+            }
+
+            arrowRight.addEventListener('click', () => {
+                if (images.length < 2 || isAnimating) return;
+                currentIndex = (currentIndex + 1) % images.length;
+                transition('right');
+            });
+
+            arrowLeft.addEventListener('click', () => {
+                if (images.length < 2 || isAnimating) return;
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                transition('left');
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', e => {
+                if (e.key === 'ArrowRight') arrowRight.click();
+                if (e.key === 'ArrowLeft') arrowLeft.click();
+            });
+
+            /* ── Color Extraction & Background ────────── */
+            function applyColor(index) {
+                const img = imgCache[index];
+                if (!img || !img.complete) return;
+
+                try {
+                    const palette = colorThief.getPalette(img, 3);
+                    if (!palette || palette.length < 2) return;
+
+                    const [r1, g1, b1] = palette[0];
+                    const [r2, g2, b2] = palette[1];
+
+                    // Darken the colors for a rich, deep background
+                    const darken = (v) => Math.max(0, Math.round(v * 0.55));
+                    const d1 = `rgb(${darken(r1)},${darken(g1)},${darken(b1)})`;
+                    const d2 = `rgb(${darken(r2)},${darken(g2)},${darken(b2)})`;
+
+                    document.body.style.setProperty('--bg1', d1);
+                    document.body.style.setProperty('--bg2', d2);
+                    document.body.style.background = `radial-gradient(ellipse at 20% 50%, ${d1} 0%, ${d2} 60%, #0a0a0a 100%)`;
+                    document.body.style.transition = 'background 1.4s cubic-bezier(0.4,0,0.2,1)';
+
+                    blob1.style.background = d1;
+                    blob2.style.background = d2;
+
+                    // Accent: use the 3rd palette color or derive
+                    const [r3, g3, b3] = palette[2] || [r1, g1, b1];
+                    const accentColor = `rgb(${Math.min(255, r3 + 80)},${Math.min(255, g3 + 80)},${Math.min(255, b3 + 80)})`;
+                    document.body.style.setProperty('--accent', accentColor);
+
+                    // Glow
+                    const glow = document.getElementById('showcase-glow');
+                    glow.style.background = `radial-gradient(circle, rgba(${r1},${g1},${b1},0.2) 0%, transparent 70%)`;
+
+                } catch (e) {
+                    console.warn('ColorThief:', e);
+                }
+            }
+
+            /* ── Live model name update ────────────────── */
+            primaryInput.addEventListener('input', () => {
+                if (images.length > 0) updateMeta(currentIndex);
+            });
+
+            /* ── Form Submission ───────────────────────── */
+            form.addEventListener('submit', async e => {
+                e.preventDefault();
+
+                // Loading state
+                btnLabel.textContent = 'Launching…';
+                btnArrow.style.display = 'none';
+                btnSpinner.style.display = 'block';
+                submitBtn.disabled = true;
+
+                const primaryName = document.getElementById('primary-name').value.trim();
+                const secondaryName = document.getElementById('secondary-name').value.trim();
+                const taglineVal = document.getElementById('tagline').value.trim();
+                const specs = document.getElementById('specs').value.trim();
+
+                // Use uploaded images or fall back to curated stock bikes
+                const defaultImages = [
+                    'https://images.unsplash.com/photo-1558981359-219d6364c9c8?q=80&w=1200&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?q=80&w=1200&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1576435728678-68ce016b3e1e?q=80&w=1200&auto=format&fit=crop'
+                ];
+                const finalImages = images.length > 0 ? images : defaultImages;
+
+                // Save to localStorage so data persists across refreshes
+                try {
+                    localStorage.setItem('sc_images', JSON.stringify(finalImages));
+                    localStorage.setItem('sc_primary', primaryName || 'SPORT');
+                    localStorage.setItem('sc_secondary', secondaryName || 'EDITION');
+                    localStorage.setItem('sc_tagline', taglineVal || 'Power.\nPrecision.\nPerformance.');
+                    localStorage.setItem('sc_specs', specs || '21-speed · Carbon Fork · Lightweight Alloy Frame');
+
+                } catch (storageErr) {
+                    // localStorage might be full (large base64 images) — still proceed
+                    console.warn('localStorage quota hit, data may not persist:', storageErr);
+                }
+
+                // Short UX delay then redirect
+                await new Promise(r => setTimeout(r, 500));
+                window.location.href = 'index.html';
+            });
+
+        })();
     </script>
 </body>
 

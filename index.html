@@ -4,619 +4,1180 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Bicycles | Feel the Freedom</title>
-
-    <!-- External Fonts -->
+    <title>RideCo — Premium Bicycle Showcase</title>
+    <meta name="description" content="Experience the next generation of riding. Power. Precision. Performance.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@700;800&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;600;700;800;900&display=swap"
         rel="stylesheet">
-
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles.css">
-
-    <!-- Color Thief Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
 
-    <!-- Tailwind CSS (Tailwind Script used for demo, ideally compile this in production) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Nunito', 'sans-serif'],
-                    },
-                    colors: {
-                        mint: '#A7F3D0',
-                        coral: '#FECDD3',
-                        sky: '#BAE6FD',
-                        beige: '#FEF3C7',
-                        fresh: '#86efac', /* Additional green for FAQ section */
-                    }
-                }
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --neon: #39ff8f;
+            --neon2: #00c8ff;
+            --bg: #0a0a0a;
+            --slide-dur: 0.75s;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: #fff;
+        }
+
+        /* ── NOISE OVERLAY ─────────────────────────────── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* ── ANIMATED BG ───────────────────────────────── */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(ellipse at 50% 60%, #0d1f14 0%, #080808 70%);
+            transition: background 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ── HEADER ────────────────────────────────────── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 26px 52px;
+            opacity: 0;
+            animation: fd-down 0.9s ease 0.3s forwards;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--neon);
+            color: #000;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 1s;
+        }
+
+        .logo-name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        nav a {
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.4);
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.25s;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        .nav-cta {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 100px;
+            padding: 8px 20px;
+            color: rgba(255, 255, 255, 0.7) !important;
+            transition: background 0.25s, border-color 0.25s, color 0.25s !important;
+        }
+
+        .nav-cta:hover {
+            background: rgba(57, 255, 143, 0.1) !important;
+            border-color: rgba(57, 255, 143, 0.35) !important;
+            color: var(--neon) !important;
+        }
+
+        /* ── MAIN SCENE ────────────────────────────────── */
+        .scene {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* ── GIANT BACKGROUND NAME ─────────────────────── */
+        .giant-name-wrap {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110%;
+            text-align: center;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .giant-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(7rem, 20vw, 20rem);
+            font-weight: 900;
+            letter-spacing: -0.06em;
+            line-height: 0.82;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.07);
+            text-stroke: 1.5px rgba(255, 255, 255, 0.07);
+            white-space: nowrap;
+            user-select: none;
+            transition: -webkit-text-stroke-color 1.2s ease, color 1.2s ease;
+            will-change: opacity, transform;
+        }
+
+        /* Neon glow variant applied via JS */
+        .giant-name.neon-glow {
+            -webkit-text-stroke: 1.5px rgba(57, 255, 143, 0.25);
+            filter: drop-shadow(0 0 40px rgba(57, 255, 143, 0.08));
+        }
+
+        /* ── CENTERED SERIES NAME ──────────────────────── */
+        .center-label {
+            position: absolute;
+            top: 22%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .center-series-sub {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(0.75rem, 1.2vw, 1rem);
+            font-weight: 700;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--neon);
+            opacity: 0.8;
+            margin-bottom: 6px;
+            transition: color 0.8s;
+            white-space: nowrap;
+        }
+
+        .center-series-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(2rem, 5vw, 5rem);
+            font-weight: 900;
+            letter-spacing: -0.04em;
+            color: #fff;
+            line-height: 1;
+            text-shadow: 0 0 60px rgba(57, 255, 143, 0.4), 0 0 120px rgba(57, 255, 143, 0.15);
+            transition: text-shadow 1s ease, color 0.8s;
+            white-space: nowrap;
+            opacity: 0;
+            animation: fd-down 0.9s ease 1s forwards;
+        }
+
+        .center-series-name.neon-text {
+            text-shadow: 0 0 30px var(--neon), 0 0 80px var(--neon), 0 0 160px rgba(57, 255, 143, 0.3);
+        }
+
+        /* ── TAGLINE LEFT ──────────────────────────────── */
+        .tagline-left {
+            position: absolute;
+            left: 52px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            opacity: 0;
+            animation: fd-right 0.9s ease 0.9s forwards;
+        }
+
+        .tagline-line {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            font-size: clamp(1.6rem, 3.5vw, 3.2rem);
+            line-height: 1;
+            letter-spacing: -0.04em;
+            color: rgba(255, 255, 255, 0.92);
+            display: block;
+        }
+
+        .tagline-line.accent {
+            color: var(--neon);
+            transition: color 0.8s;
+        }
+
+        /* Tags row */
+        .tags-row {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .tag-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            padding: 6px 14px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .tag-neon {
+            background: rgba(57, 255, 143, 0.07);
+            border-color: rgba(57, 255, 143, 0.2);
+            color: var(--neon);
+            transition: color 0.8s, border-color 0.8s;
+        }
+
+        /* ── SMALL SPECS RIGHT ─────────────────────────── */
+        .specs-right {
+            position: absolute;
+            right: 52px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            text-align: right;
+            opacity: 0;
+            animation: fd-left 0.9s ease 0.9s forwards;
+        }
+
+        .specs-right .specs-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .spec-item {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 2;
+        }
+
+        .spec-item b {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 500;
+        }
+
+        /* ── BIKE STAGE ────────────────────────────────── */
+        .bike-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Radial neon glow behind bike */
+        .bike-glow {
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            max-width: 700px;
+            max-height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(57, 255, 143, 0.12) 0%, transparent 65%);
+            transition: background 1.4s ease;
+            pointer-events: none;
+            z-index: 2;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Platform (sci-fi pedestal) */
+        .platform-wrap {
+            position: absolute;
+            bottom: 12%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            opacity: 0;
+            animation: fd-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+        }
+
+        .platform {
+            width: clamp(260px, 38vw, 500px);
+            height: auto;
+        }
+
+        /* CSS drawn platform */
+        .platform svg ellipse {
+            transition: stroke 1s ease, fill 1s ease;
+        }
+
+        /* Bike reel */
+        .bike-reel {
+            position: absolute;
+            width: clamp(340px, 55vw, 760px);
+            height: clamp(280px, 46vh, 560px);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -52%);
+            /* shift up a bit above platform */
+            z-index: 5;
+        }
+
+        .bike-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bike-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6));
+            user-select: none;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        /* Animations */
+        .bike-slide.active {
+            animation: bike-enter 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .bike-slide.enter-right {
+            animation: bike-r-in var(--slide-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .bike-slide.enter-left {
+            animation: bike-l-in var(--slide-dur) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .bike-slide.exit-left {
+            animation: bike-l-out var(--slide-dur) cubic-bezier(0.4, 0, 0.8, 0) forwards;
+        }
+
+        .bike-slide.exit-right {
+            animation: bike-r-out var(--slide-dur) cubic-bezier(0.4, 0, 0.8, 0) forwards;
+        }
+
+        .bike-slide.floating {
+            animation: float-bike 5s ease-in-out infinite;
+        }
+
+        @keyframes bike-enter {
+            0% {
+                opacity: 0;
+                transform: scale(0.88) translateY(30px);
+                filter: blur(10px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
             }
         }
-    </script>
 
-    <!-- Add script that manages interactions -->
-    <script src="script.js" defer></script>
+        @keyframes bike-r-in {
+            0% {
+                opacity: 0;
+                transform: translateX(110%) scale(0.85);
+                filter: blur(14px);
+            }
 
-    <style>
-        /* Hero background transition handled specifically to prevent FOUC */
-        body {
-            transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            65% {
+                opacity: 1;
+                transform: translateX(-3%) scale(1.03);
+                filter: blur(0);
+            }
+
+            82% {
+                transform: translateX(1.5%) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes bike-l-in {
+            0% {
+                opacity: 0;
+                transform: translateX(-110%) scale(0.85);
+                filter: blur(14px);
+            }
+
+            65% {
+                opacity: 1;
+                transform: translateX(3%) scale(1.03);
+                filter: blur(0);
+            }
+
+            82% {
+                transform: translateX(-1.5%) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes bike-l-out {
+            0% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+                filter: blur(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(-120%) scale(0.85);
+                filter: blur(14px);
+            }
+        }
+
+        @keyframes bike-r-out {
+            0% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+                filter: blur(0);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateX(120%) scale(0.85);
+                filter: blur(14px);
+            }
+        }
+
+        @keyframes float-bike {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        @keyframes spin-platform {
+            from {
+                transform: rotateX(70deg) rotateZ(0deg);
+            }
+
+            to {
+                transform: rotateX(70deg) rotateZ(360deg);
+            }
+        }
+
+        /* ── SIDE ARROWS ───────────────────────────────── */
+        .side-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s, border-color 0.25s, box-shadow 0.25s;
+            opacity: 0;
+            animation: fd-up 0.7s ease 1.4s forwards;
+        }
+
+        .side-arrow.left {
+            left: 52px;
+        }
+
+        .side-arrow.right {
+            right: 52px;
+        }
+
+        .side-arrow:hover {
+            transform: translateY(-50%) scale(1.12);
+            background: rgba(57, 255, 143, 0.1);
+            border-color: rgba(57, 255, 143, 0.4);
+            box-shadow: 0 0 28px rgba(57, 255, 143, 0.2);
+        }
+
+        .side-arrow:active {
+            transform: translateY(-50%) scale(0.92);
+        }
+
+        .side-arrow svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ── BOTTOM BAR ────────────────────────────────── */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 52px 28px;
+            opacity: 0;
+            animation: fd-up 0.8s ease 1.5s forwards;
+        }
+
+        .slide-num {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.1em;
+        }
+
+        .slide-num .cur {
+            font-size: 1.6rem;
+            color: #fff;
+            vertical-align: middle;
+            margin-right: 2px;
+        }
+
+        .dot-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 28px;
+            height: 3px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .dot.on {
+            background: var(--neon);
+            width: 50px;
+            box-shadow: 0 0 12px var(--neon);
+            transition: background 0.8s;
+        }
+
+        .cta-btn {
+            background: var(--neon);
+            color: #000;
+            border: none;
+            border-radius: 100px;
+            padding: 13px 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s, background 1s;
+            box-shadow: 0 8px 28px rgba(57, 255, 143, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 14px 40px rgba(57, 255, 143, 0.4);
+        }
+
+        .cta-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ── LEFT PROGRESS DOTS ────────────────────────── */
+        .side-dots {
+            position: fixed;
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+            opacity: 0;
+            animation: fd-right 0.8s ease 1.6s forwards;
+        }
+
+        .sdot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .sdot.on {
+            background: var(--neon);
+            transform: scale(1.7);
+            box-shadow: 0 0 8px var(--neon);
+        }
+
+        /* ── KEYFRAMES ─────────────────────────────────── */
+        @keyframes fd-down {
+            0% {
+                opacity: 0;
+                transform: translateY(-18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fd-up {
+            0% {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fd-right {
+            0% {
+                opacity: 0;
+                transform: translateX(-18px) translateY(var(--ty, 0));
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) translateY(var(--ty, -50%));
+            }
+        }
+
+        @keyframes fd-left {
+            0% {
+                opacity: 0;
+                transform: translateX(18px) translateY(-50%);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0) translateY(-50%);
+            }
+        }
+
+        /* flash on model change */
+        @keyframes neon-flash {
+            0% {
+                opacity: 0.4;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* ── RESPONSIVE ─────────────────────────────────── */
+        @media (max-width: 820px) {
+
+            html,
+            body {
+                overflow-y: auto;
+            }
+
+            .tagline-left {
+                position: static;
+                transform: none;
+                padding: 0 20px;
+                margin-top: 80px;
+            }
+
+            .specs-right {
+                display: none;
+            }
+
+            .side-arrow.left {
+                left: 12px;
+            }
+
+            .side-arrow.right {
+                right: 12px;
+            }
+
+            header {
+                padding: 18px 20px;
+            }
+
+            bottom-bar {
+                padding: 16px 20px 22px;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
         }
     </style>
 </head>
 
-<body class="antialiased text-gray-800 overflow-x-hidden selection:bg-mint selection:text-gray-900">
+<body>
+    <!-- BG -->
+    <div class="bg" id="bg"></div>
 
-    <!-- Section 1: Hero Section -->
-    <section id="hero-section" class="relative min-h-screen flex flex-col pt-4">
+    <!-- HEADER -->
+    <header>
+        <a class="logo" href="#">
+            <div class="logo-dot" id="logo-dot">B</div>
+            <span class="logo-name">RideCo</span>
+        </a>
+        <nav>
+            <a href="#">Models</a>
+            <a href="#">Technology</a>
+            <a href="#">Dealers</a>
+            <a class="nav-cta" href="upload.html">Configure →</a>
+        </nav>
+    </header>
 
-        <!-- Header Navigation -->
-        <header class="w-full px-6 md:px-12 flex justify-between items-center z-50">
-            <!-- Left: Logo -->
-            <div
-                class="text-2xl font-display font-black text-gray-900 tracking-tight flex items-center space-x-2 cursor-pointer hover:opacity-80 transition">
-                <div class="w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center text-xs">B
-                </div>
-                <span>RideCo</span>
-            </div>
-        </header>
+    <!-- SCENE -->
+    <div class="scene" id="scene">
 
-        <!-- Main Content -->
-        <!-- Main Content -->
-        <div class="flex-1 relative flex items-center justify-center w-full h-[60vh] lg:h-[80vh] overflow-hidden z-10">
+        <!-- Giant background model name -->
+        <div class="giant-name-wrap">
+            <div class="giant-name" id="giant-name">SPORT</div>
+        </div>
 
-            <!-- Dynamic Giant Background Text (e.g., DRONE) -->
-            <h1 id="dynamic-bg-text"
-                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[18vw] font-display font-black text-black/10 select-none pointer-events-none tracking-tighter w-full text-center mix-blend-overlay z-0">
-                DRONE
-            </h1>
+        <!-- Center model series label (centered top) -->
+        <div class="center-label">
+            <div class="center-series-sub" id="center-sub">Model Series</div>
+            <div class="center-series-name" id="center-name">Sport Edition</div>
+        </div>
 
-            <!-- Dynamic Foreground Subtitle (e.g., MINI) -->
-            <h2 id="dynamic-fg-text"
-                class="absolute top-[30%] left-1/2 -translate-x-1/2 text-2xl md:text-5xl font-display font-bold text-white/90 tracking-[0.3em] select-none pointer-events-none z-40 drop-shadow-md">
-                MINI
-            </h2>
-
-            <!-- Center Column (3D Queue Carousel) -->
-            <div
-                class="relative flex flex-col items-center justify-center h-full w-full max-w-7xl perspective-[1200px] z-30 mt-10">
-
-
-                <!-- Carousel Container -->
-                <!-- The script.js will dynamically append .carousel-item img elements inside this container -->
-                <div id="carousel-container"
-                    class="relative w-full max-w-lg h-full z-10 flex items-center justify-center preserve-3d">
-                    <!-- Images will be injected here via JS -->
-                </div>
-
-                <!-- Controls -->
-                <div class="absolute bottom-[-20px] lg:bottom-10 lg:right-10 flex space-x-6 z-40">
-                    <button id="prev-bike-btn"
-                        class="w-16 h-16 rounded-full bg-white/80 backdrop-blur-md shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group border border-white">
-                        <svg class="w-6 h-6 text-gray-900 group-hover:-translate-x-1 transition-transform" fill="none"
-                            stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7">
-                            </path>
-                        </svg>
-                    </button>
-                    <button id="next-bike-btn"
-                        class="w-16 h-16 rounded-full bg-gray-900 border-gray-800 shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group border">
-                        <!-- Add loading spinner (hidden by default) -->
-                        <svg id="thief-spinner" class="animate-spin hidden w-6 h-6 text-white"
-                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
-                            </circle>
-                            <path class="opacity-75" fill="currentColor"
-                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                            </path>
-                        </svg>
-                        <svg id="next-icon" class="w-6 h-6 text-white group-hover:translate-x-1 transition-transform"
-                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7">
-                            </path>
-                        </svg>
-                    </button>
-                </div>
+        <!-- Tagline LEFT -->
+        <div class="tagline-left" style="--ty:-50%">
+            <span class="tagline-line" id="tl-1">Power.</span>
+            <span class="tagline-line" id="tl-2">Precision.</span>
+            <span class="tagline-line accent" id="tl-3">Performance.</span>
+            <div class="tags-row">
+                <span class="tag-chip tag-neon" id="tag-neon">● New Season</span>
+                <span class="tag-chip" id="tag-spec"></span>
             </div>
         </div>
 
-    </section>
-
-    <!-- [Rest of the document remains unchanged: Section 2 - 6] -->
-    <!-- Section 2: Mission & About -->
-    <section class="relative py-32 px-6 lg:px-12 overflow-hidden flex items-center justify-center min-h-[60vh] z-10">
-        <!-- Floating Elements -->
-        <div
-            class="absolute top-20 left-10 w-32 h-32 bg-coral/40 rounded-[2rem] rotate-12 blur-xl animate-float-medium">
-        </div>
-        <div class="absolute bottom-20 right-20 w-48 h-48 bg-mint/50 rounded-full blur-2xl animate-float-slow"
-            style="animation-delay: 1.5s;"></div>
-        <div class="absolute top-1/4 right-1/4 w-16 h-16 bg-sky/60 rounded-full blur-lg animate-float-fast"
-            style="animation-delay: 0.5s;"></div>
-
-        <!-- Abstract shape placeholders -->
-        <div class="absolute left-1/4 top-1/3 opacity-40 animate-float-slow blur-[2px]">
-            <svg class="w-32 h-32 text-orange-200" fill="currentColor" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="40" />
-            </svg>
-        </div>
-        <div class="absolute right-1/4 bottom-1/4 opacity-30 animate-float-medium blur-[1px]"
-            style="animation-delay: 1s;">
-            <svg class="w-24 h-24 text-blue-200" fill="currentColor" viewBox="0 0 100 100">
-                <polygon points="50,10 90,90 10,90" />
-            </svg>
+        <!-- Specs RIGHT -->
+        <div class="specs-right">
+            <div class="specs-label">Specifications</div>
+            <div id="specs-list"></div>
         </div>
 
-        <div class="max-w-5xl mx-auto text-center relative z-20 px-4">
-            <svg class="w-16 h-16 mx-auto text-gray-900 mb-8 opacity-20" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                    d="M14.017 21v-7.391c0-5.714-4.22-10.518-9.873-10.978v-2.631h-4.144v2.631c-5.653.46-9.873 5.264-9.873 10.978v7.391h23.89z"
-                    transform="translate(10, 1.5)" />
-            </svg>
-            <h2
-                class="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight md:leading-snug text-gray-900">
-                "We believe in capturing the thrill of the open road. Our bikes are crafted with the finest lightweight
-                materials, real passion, and cutting-edge engineering for the ultimate ride."
-            </h2>
-            <div class="mt-12 w-24 h-1.5 bg-gray-900 mx-auto rounded-full opacity-20"></div>
-        </div>
+        <!-- Bike stage -->
+        <div class="bike-stage" id="bike-stage">
+            <!-- Neon glow behind bike -->
+            <div class="bike-glow" id="bike-glow"></div>
 
-    </section>
-
-    <!-- Section 3: Product Showcase -->
-    <section class="py-32 px-6 lg:px-12 relative z-20">
-        <div class="max-w-7xl mx-auto">
-
-            <!-- Header -->
-            <div class="text-center mb-20 max-w-2xl mx-auto">
-                <h2 class="text-5xl font-display font-extrabold text-gray-900 mb-6 tracking-tight">Explore Our Premium
-                    Fleet</h2>
-                <p class="text-xl text-gray-600 font-medium">From city commutes to rugged trails, find your perfect
-                    match. Engineered to elevate every journey.</p>
-            </div>
-
-            <!-- Grid container -->
-            <div class="relative group">
-                <!-- Navigation Arrows for desktop (outside grid) -->
-                <button
-                    class="hidden lg:flex absolute -left-6 top-1/2 -translate-y-1/2 w-14 h-14 bg-white rounded-full shadow-lg items-center justify-center hover:bg-gray-900 hover:text-white transition-all z-20 text-gray-900">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7">
-                        </path>
+            <!-- Platform -->
+            <div class="platform-wrap">
+                <div class="platform" id="platform">
+                    <svg viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+                        <defs>
+                            <radialGradient id="pg" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#1a1a1a" />
+                                <stop offset="100%" stop-color="#0a0a0a" />
+                            </radialGradient>
+                            <filter id="glow-f">
+                                <feGaussianBlur stdDeviation="3" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <!-- Shadow ellipse on ground -->
+                        <ellipse cx="250" cy="108" rx="230" ry="12" fill="rgba(0,0,0,0.5)" filter="url(#glow-f)" />
+                        <!-- Platform body -->
+                        <ellipse cx="250" cy="68" rx="220" ry="28" fill="url(#pg)" stroke-width="1" />
+                        <ellipse cx="250" cy="62" rx="220" ry="28" fill="url(#pg)" />
+                        <!-- Neon ring top -->
+                        <ellipse cx="250" cy="58" rx="202" ry="22" fill="none" stroke-width="2.5" id="ring-top"
+                            stroke="#39ff8f" filter="url(#glow-f)" />
+                        <!-- Inner ring -->
+                        <ellipse cx="250" cy="60" rx="160" ry="16" fill="none" stroke-width="1" id="ring-inner"
+                            stroke="rgba(57,255,143,0.4)" />
+                        <!-- Legs -->
+                        <path d="M 140,72 L 90,108" stroke="#222" stroke-width="8" stroke-linecap="round" />
+                        <path d="M 250,78 L 250,108" stroke="#222" stroke-width="8" stroke-linecap="round" />
+                        <path d="M 360,72 L 410,108" stroke="#222" stroke-width="8" stroke-linecap="round" />
+                        <!-- Leg feet -->
+                        <ellipse cx="90" cy="109" rx="18" ry="5" fill="#1a1a1a" />
+                        <ellipse cx="250" cy="109" rx="18" ry="5" fill="#1a1a1a" />
+                        <ellipse cx="410" cy="109" rx="18" ry="5" fill="#1a1a1a" />
+                        <!-- Top highlight -->
+                        <ellipse cx="250" cy="52" rx="160" ry="10" fill="rgba(255,255,255,0.04)" />
                     </svg>
-                </button>
-                <button
-                    class="hidden lg:flex absolute -right-6 top-1/2 -translate-y-1/2 w-14 h-14 bg-white rounded-full shadow-lg items-center justify-center hover:bg-gray-900 hover:text-white transition-all z-20 text-gray-900">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </button>
-
-                <!-- Cards Wrapper -->
-                <div
-                    class="flex overflow-x-auto pb-12 snap-x snap-mandatory gap-8 lg:grid lg:grid-cols-4 lg:overflow-visible px-4 lg:px-0 hide-scrollbar pt-4">
-
-                    <!-- Product 1 -->
-                    <div class="card-product group">
-                        <div
-                            class="relative h-56 bg-gradient-to-br from-gray-100 to-gray-200 rounded-[1.5rem] mb-6 flex items-center justify-center overflow-hidden">
-                            <!-- Image overlay effect -->
-                            <div
-                                class="absolute inset-0 bg-gray-900/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                            </div>
-                            <img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?q=80&w=800&auto=format&fit=crop"
-                                alt="City Cruiser"
-                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <span
-                                class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-gray-900">Best
-                                Seller</span>
-                        </div>
-                        <h3 class="text-2xl font-bold font-display mb-1 text-gray-900">City Cruiser</h3>
-                        <p class="text-xl text-gray-900 font-extrabold mb-5">$450.00</p>
-                        <p class="text-sm text-gray-500 mb-8 flex-1 font-medium leading-relaxed">• 7-speed Shimano
-                            system<br>• Ultra-lightweight alloy frame</p>
-                        <button class="btn-buy">Add to Cart</button>
-                    </div>
-
-                    <!-- Product 2 -->
-                    <div class="card-product group">
-                        <div
-                            class="relative h-56 bg-gradient-to-br from-mint/20 to-sky/20 rounded-[1.5rem] mb-6 flex items-center justify-center overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1576435728678-68ce016b3e1e?q=80&w=800&auto=format&fit=crop"
-                                alt="Mountain Explorer"
-                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                        </div>
-                        <h3 class="text-2xl font-bold font-display mb-1 text-gray-900">Mount. Explorer</h3>
-                        <p class="text-xl text-gray-900 font-extrabold mb-5">$650.00</p>
-                        <p class="text-sm text-gray-500 mb-8 flex-1 font-medium leading-relaxed">• 21-speed extreme
-                            gear<br>• Premium dual suspension</p>
-                        <button class="btn-buy">Add to Cart</button>
-                    </div>
-
-                    <!-- Product 3 -->
-                    <div class="card-product group">
-                        <div
-                            class="relative h-56 bg-gradient-to-br from-coral/20 to-beige/50 rounded-[1.5rem] mb-6 flex items-center justify-center overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?q=80&w=800&auto=format&fit=crop"
-                                alt="Urban Sprinter"
-                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                        </div>
-                        <h3 class="text-2xl font-bold font-display mb-1 text-gray-900">Urban Sprinter</h3>
-                        <p class="text-xl text-gray-900 font-extrabold mb-5">$520.00</p>
-                        <p class="text-sm text-gray-500 mb-8 flex-1 font-medium leading-relaxed">• Aerodynamic track
-                            design<br>• Carbon fiber responsive fork</p>
-                        <button class="btn-buy">Add to Cart</button>
-                    </div>
-
-                    <!-- Product 4 -->
-                    <div class="card-product group">
-                        <div
-                            class="relative h-56 bg-gradient-to-br from-sky/20 to-mint/20 rounded-[1.5rem] mb-6 flex items-center justify-center overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1558981359-219d6364c9c8?q=80&w=800&auto=format&fit=crop"
-                                alt="Electric Nomad"
-                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                            <span
-                                class="absolute top-4 left-4 bg-gray-900 text-white px-3 py-1 rounded-full text-xs font-bold">New
-                                Arrival</span>
-                        </div>
-                        <h3 class="text-2xl font-bold font-display mb-1 text-gray-900">Electric Nomad</h3>
-                        <p class="text-xl text-gray-900 font-extrabold mb-5">$1,200.00</p>
-                        <p class="text-sm text-gray-500 mb-8 flex-1 font-medium leading-relaxed">• 250W Silent
-                            Motor<br>• 40-mile extended range battery</p>
-                        <button class="btn-buy">Add to Cart</button>
-                    </div>
-
                 </div>
             </div>
 
-            <style>
-                /* Hide scrollbar for clean horizontal scroll on mobile */
-                .hide-scrollbar::-webkit-scrollbar {
-                    display: none;
+            <!-- Bike image reel -->
+            <div class="bike-reel" id="bike-reel"></div>
+        </div>
+
+        <!-- Side Arrows -->
+        <button class="side-arrow left" id="btn-prev" aria-label="Previous">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+            </svg>
+        </button>
+        <button class="side-arrow right" id="btn-next" aria-label="Next">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+            </svg>
+        </button>
+
+    </div><!-- .scene -->
+
+    <!-- SIDE DOTS -->
+    <div class="side-dots" id="side-dots"></div>
+
+    <!-- BOTTOM BAR -->
+    <div class="bottom-bar">
+        <div class="slide-num">
+            <span class="cur" id="cur-num">1</span>
+            <span>/ <span id="tot-num">3</span></span>
+        </div>
+        <div class="dot-row" id="dot-row"></div>
+        <a class="cta-btn" href="#">Explore Model</a>
+    </div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            /* ─── Data from localStorage ───────────────────── */
+            const DEFAULTS = {
+                images: [
+                    'https://images.unsplash.com/photo-1558981359-219d6364c9c8?q=80&w=1400&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?q=80&w=1400&auto=format&fit=crop',
+                    'https://images.unsplash.com/photo-1576435728678-68ce016b3e1e?q=80&w=1400&auto=format&fit=crop'
+                ],
+                primary: 'SPORT',
+                secondary: 'Sport Edition',
+                tagline: 'Power.\nPrecision.\nPerformance.',
+                specs: '21-speed Shimano · Carbon Fork · Lightweight Alloy'
+            };
+
+            let storedImages, primaryName, secondaryName, tagline, specs;
+            try {
+                storedImages = JSON.parse(localStorage.getItem('sc_images') || 'null');
+                primaryName = localStorage.getItem('sc_primary') || DEFAULTS.primary;
+                secondaryName = localStorage.getItem('sc_secondary') || DEFAULTS.secondary;
+                tagline = localStorage.getItem('sc_tagline') || DEFAULTS.tagline;
+                specs = localStorage.getItem('sc_specs') || DEFAULTS.specs;
+            } catch (e) { }
+
+            const images = (storedImages && storedImages.length > 0) ? storedImages : DEFAULTS.images;
+            const total = images.length;
+            let current = 0;
+            let isSliding = false;
+
+            /* ─── DOM refs ─────────────────────────────────── */
+            const bg = document.getElementById('bg');
+            const giantName = document.getElementById('giant-name');
+            const centerSub = document.getElementById('center-sub');
+            const centerName = document.getElementById('center-name');
+            const tl1 = document.getElementById('tl-1');
+            const tl2 = document.getElementById('tl-2');
+            const tl3 = document.getElementById('tl-3');
+            const tagNeon = document.getElementById('tag-neon');
+            const tagSpec = document.getElementById('tag-spec');
+            const specsList = document.getElementById('specs-list');
+            const bikeGlow = document.getElementById('bike-glow');
+            const reel = document.getElementById('bike-reel');
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const dotRow = document.getElementById('dot-row');
+            const sideDots = document.getElementById('side-dots');
+            const curNum = document.getElementById('cur-num');
+            const totNum = document.getElementById('tot-num');
+            const ringTop = document.getElementById('ring-top');
+            const ringInner = document.getElementById('ring-inner');
+
+            /* ─── Populate static text ─────────────────────── */
+            totNum.textContent = total;
+            giantName.textContent = (primaryName || 'SPORT').toUpperCase();
+            centerSub.textContent = (primaryName || 'SPORT').toUpperCase() + ' SERIES';
+            centerName.textContent = secondaryName || 'Sport Edition';
+            tagNeon.innerHTML = '● ' + (primaryName || 'New Season');
+
+            // Tagline lines
+            const lines = (tagline || DEFAULTS.tagline).split('\n').filter(Boolean);
+            if (lines[0]) tl1.textContent = lines[0];
+            if (lines[1]) tl2.textContent = lines[1];
+            if (lines[2]) { tl3.textContent = lines[2]; }
+
+            // Specs
+            const specParts = (specs || '').split(/[·•,\n]+/).filter(Boolean);
+            specsList.innerHTML = specParts.map(s => `<div class="spec-item"><b>·</b> ${s.trim()}</div>`).join('');
+            tagSpec.textContent = specParts[0] ? '⚡ ' + specParts[0].trim() : '';
+
+            /* ─── Color Thief ───────────────────────────────── */
+            const ct = new ColorThief();
+            const imgCache = {};
+            images.forEach((src, i) => {
+                const img = new Image();
+                img.crossOrigin = 'Anonymous';
+                img.onload = () => { imgCache[i] = img; if (i === current) applyTheme(i); };
+                img.src = src;
+            });
+
+            function applyTheme(idx) {
+                const img = imgCache[idx];
+                if (!img || !img.complete) return;
+                try {
+                    const pal = ct.getPalette(img, 4);
+                    if (!pal || pal.length < 2) return;
+
+                    const [r1, g1, b1] = pal[0];
+                    const [r2, g2, b2] = pal[1];
+                    const [r3, g3, b3] = pal[2] || pal[0];
+
+                    const dk = v => Math.max(0, Math.round(v * 0.35));
+                    const dk2 = v => Math.max(0, Math.round(v * 0.22));
+                    const neon = `rgb(${Math.min(255, r3 + 110)},${Math.min(255, g3 + 110)},${Math.min(255, b3 + 110)})`;
+                    const neonHalf = `rgba(${Math.min(255, r1 + 80)},${Math.min(255, g1 + 80)},${Math.min(255, b1 + 80)},0.85)`;
+                    const dark1 = `rgb(${dk(r1)},${dk(g1)},${dk(b1)})`;
+                    const dark2 = `rgb(${dk2(r2)},${dk2(g2)},${dk2(b2)})`;
+
+                    // BG
+                    bg.style.background = `radial-gradient(ellipse at 50% 60%, ${dark1} 0%, ${dark2} 50%, #050505 85%)`;
+
+                    // Glow
+                    bikeGlow.style.background = `radial-gradient(circle, rgba(${r1},${g1},${b1},0.22) 0%, transparent 65%)`;
+
+                    // Platform rings neon color
+                    if (ringTop) { ringTop.setAttribute('stroke', neoColor(r1, g1, b1, 0.9)); }
+                    if (ringInner) { ringInner.setAttribute('stroke', neoColor(r1, g1, b1, 0.35)); }
+
+                    // CSS var updates
+                    document.documentElement.style.setProperty('--neon', neon);
+                    document.documentElement.style.setProperty('--neon2', neonHalf);
+
+                    // Giant name outlined glow
+                    giantName.style.setProperty('-webkit-text-stroke', `1.5px rgba(${r1 + 60},${g1 + 60},${b1 + 60},0.22)`);
+                    giantName.style.filter = `drop-shadow(0 0 50px rgba(${r1},${g1},${b1},0.08))`;
+
+                    // Center name neon glow
+                    centerName.style.textShadow = `0 0 30px ${neon}, 0 0 80px rgba(${r1},${g1},${b1},0.3)`;
+                    centerSub.style.color = neon;
+                    tl3.style.color = neon;
+                    tagNeon.style.color = neon;
+                    tagNeon.style.borderColor = `rgba(${r1 + 60},${g1 + 60},${b1 + 60},0.25)`;
+
+                    // Dot active
+                    document.querySelectorAll('.dot.on').forEach(d => d.style.background = neon);
+                    document.querySelectorAll('.sdot.on').forEach(d => d.style.background = neon);
+
+                } catch (e) { /* ignore */ }
+            }
+
+            function neoColor(r, g, b, a) {
+                return `rgba(${Math.min(255, r + 80)},${Math.min(255, g + 80)},${Math.min(255, b + 80)},${a})`;
+            }
+
+            /* ─── Build slide ───────────────────────────────── */
+            function buildSlide(src, cls) {
+                const div = document.createElement('div');
+                div.className = `bike-slide ${cls}`;
+                const img = document.createElement('img');
+                img.src = src; img.alt = 'Bike Model'; img.crossOrigin = 'Anonymous';
+                div.appendChild(img);
+                return div;
+            }
+
+            // First slide
+            const first = buildSlide(images[0], 'active');
+            reel.appendChild(first);
+            first.addEventListener('animationend', () => {
+                first.style.animation = '';
+                first.classList.add('floating');
+            }, { once: true });
+
+            /* ─── Indicators ────────────────────────────────── */
+            images.forEach((_, i) => {
+                // bottom dots
+                const d = document.createElement('div');
+                d.className = 'dot' + (i === 0 ? ' on' : '');
+                d.addEventListener('click', () => goTo(i));
+                dotRow.appendChild(d);
+                // side dots
+                const s = document.createElement('div');
+                s.className = 'sdot' + (i === 0 ? ' on' : '');
+                s.addEventListener('click', () => goTo(i));
+                sideDots.appendChild(s);
+            });
+
+            function updateIndicators(idx) {
+                document.querySelectorAll('.dot').forEach((d, i) => { d.classList.toggle('on', i === idx); d.style.background = i === idx ? getComputedStyle(document.documentElement).getPropertyValue('--neon') : ''; });
+                document.querySelectorAll('.sdot').forEach((s, i) => { s.classList.toggle('on', i === idx); });
+                curNum.textContent = idx + 1;
+            }
+
+            /* ─── Slide transition ──────────────────────────── */
+            function goTo(next, dir = null) {
+                if (isSliding || next === current) return;
+                isSliding = true;
+                const d = dir || (next > current ? 'right' : 'left');
+
+                // Animate out names
+                animateName('out', d);
+
+                const outSlide = reel.querySelector('.floating, .active');
+                if (outSlide) {
+                    outSlide.classList.remove('floating', 'active');
+                    outSlide.classList.add(d === 'right' ? 'exit-left' : 'exit-right');
+                    outSlide.addEventListener('animationend', () => outSlide.remove(), { once: true });
                 }
 
-                .hide-scrollbar {
-                    -ms-overflow-style: none;
-                    scrollbar-width: none;
+                const inSlide = buildSlide(images[next], d === 'right' ? 'enter-right' : 'enter-left');
+                reel.appendChild(inSlide);
+                inSlide.addEventListener('animationend', () => {
+                    inSlide.classList.remove('enter-right', 'enter-left');
+                    inSlide.classList.add('floating');
+                    isSliding = false;
+                    animateName('in');
+                }, { once: true });
+
+                current = next;
+                updateIndicators(current);
+                applyTheme(current);
+            }
+
+            function animateName(phase, dir) {
+                if (phase === 'out') {
+                    giantName.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                    centerName.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                    giantName.style.opacity = '0';
+                    giantName.style.transform = dir === 'right' ? 'translateX(-4%) scale(0.97)' : 'translateX(4%) scale(0.97)';
+                    centerName.style.opacity = '0';
+                    centerName.style.transform = 'translateY(10px)';
+                    centerSub.style.opacity = '0';
+                } else {
+                    // Update texts
+                    const subLabels = [secondaryName || 'Sport Edition', primaryName + ' II', primaryName + ' III', primaryName + ' IV', primaryName + ' V', primaryName + ' VI'];
+                    const label = subLabels[current] || subLabels[0];
+                    centerName.textContent = label;
+                    giantName.textContent = (primaryName || 'SPORT').toUpperCase();
+
+                    giantName.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    centerName.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    giantName.style.opacity = '1';
+                    giantName.style.transform = 'translateX(0) scale(1)';
+                    centerName.style.opacity = '1';
+                    centerName.style.transform = 'translateY(0)';
+                    centerSub.style.opacity = '';
+                    centerSub.style.transition = 'opacity 0.5s ease';
                 }
-            </style>
-        </div>
-    </section>
+            }
 
-    <!-- Section 4: FAQ Grid / Wavy Container -->
-    <section class="py-24 px-6 lg:px-12 relative">
-        <div class="max-w-7xl mx-auto">
-            <!-- Organic bubble container using border radius trick -->
-            <div
-                class="bg-fresh rounded-[4rem] rounded-tl-[8rem] rounded-br-[8rem] px-8 py-16 md:p-20 flex flex-col lg:flex-row gap-16 lg:gap-24 shadow-2xl relative overflow-hidden">
+            btnNext.addEventListener('click', () => !isSliding && goTo((current + 1) % total, 'right'));
+            btnPrev.addEventListener('click', () => !isSliding && goTo((current - 1 + total) % total, 'left'));
+            document.addEventListener('keydown', e => {
+                if (e.key === 'ArrowRight') btnNext.click();
+                if (e.key === 'ArrowLeft') btnPrev.click();
+            });
 
-                <!-- Background decorative rings -->
-                <div
-                    class="absolute -right-20 -top-20 w-80 h-80 rounded-full border-[40px] border-white/20 opacity-50 blur-sm pointer-events-none">
-                </div>
-                <div
-                    class="absolute left-10 bottom-10 w-40 h-40 rounded-full bg-white/20 opacity-50 blur-2xl pointer-events-none animate-float-slow">
-                </div>
+            /* ─── Mouse Parallax ───────────────────────────── */
+            let mx = 0, my = 0, rx = 0, ry = 0;
+            document.addEventListener('mousemove', e => {
+                mx = (e.clientX / window.innerWidth - 0.5) * 2;
+                my = (e.clientY / window.innerHeight - 0.5) * 2;
+            });
+            (function raf() {
+                rx += (mx - rx) * 0.05;
+                ry += (my - ry) * 0.05;
+                reel.style.transform = `translate(-50%,-52%) perspective(1200px) rotateX(${ry * -5}deg) rotateY(${rx * 7}deg)`;
+                bikeGlow.style.transform = `translate(calc(-50% + ${rx * 25}px), calc(-50% + ${ry * 20}px))`;
+                giantName.style.transform = `translateX(${rx * 12}px)`;
+                requestAnimationFrame(raf);
+            })();
 
-                <!-- Left Column -->
-                <div class="w-full lg:w-5/12 relative z-10">
-                    <h2 class="text-5xl lg:text-7xl font-display font-extrabold text-gray-900 mb-6 tracking-tight">FAQ's
-                    </h2>
-                    <p class="text-xl text-gray-800 font-medium mb-12 max-w-sm leading-relaxed">We've answered the most
-                        common questions to make your journey as smooth as your ride.</p>
+            /* ─── Touch swipe ─────────────────────────────── */
+            let tx = 0;
+            document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+            document.addEventListener('touchend', e => {
+                const dx = e.changedTouches[0].clientX - tx;
+                if (Math.abs(dx) > 50) dx < 0 ? btnNext.click() : btnPrev.click();
+            });
 
-                    <div class="flex space-x-5">
-                        <a href="#"
-                            class="w-14 h-14 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:scale-110 hover:-translate-y-1 transition-all shadow-md group">
-                            <svg class="w-5 h-5 text-gray-900 group-hover:text-blue-600" fill="currentColor"
-                                viewBox="0 0 24 24">
-                                <path
-                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                            </svg>
-                        </a>
-                        <a href="#"
-                            class="w-14 h-14 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:scale-110 hover:-translate-y-1 transition-all shadow-md group">
-                            <svg class="w-5 h-5 text-gray-900 group-hover:text-pink-600" fill="currentColor"
-                                viewBox="0 0 24 24">
-                                <path
-                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                            </svg>
-                        </a>
-                        <a href="#"
-                            class="w-14 h-14 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:scale-110 hover:-translate-y-1 transition-all shadow-md group">
-                            <svg class="w-5 h-5 text-gray-900 group-hover:text-sky-500" fill="currentColor"
-                                viewBox="0 0 24 24">
-                                <path
-                                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Right Column (Accordions) -->
-                <div class="w-full lg:w-7/12 space-y-5 z-10 flex flex-col justify-center">
-
-                    <div
-                        class="faq-accordion bg-white/60 backdrop-blur-md rounded-[2rem] p-6 pr-8 flex justify-between items-center cursor-pointer hover:bg-white shadow-sm border border-white/40 group">
-                        <h4 class="font-bold text-lg text-gray-900">What makes your bikes different?</h4>
-                        <div
-                            class="w-10 h-10 bg-gray-900 text-white rounded-full flex items-center justify-center relative flex-shrink-0 group-hover:scale-110 transition-transform">
-                            <span class="arrow absolute transform transition-transform duration-300">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>
-
-                    <div
-                        class="faq-accordion bg-white/60 backdrop-blur-md rounded-[2rem] p-6 pr-8 flex justify-between items-center cursor-pointer hover:bg-white shadow-sm border border-white/40 group">
-                        <h4 class="font-bold text-lg text-gray-900">Do you offer free home delivery?</h4>
-                        <div
-                            class="w-10 h-10 bg-gray-900 text-white rounded-full flex items-center justify-center relative flex-shrink-0 group-hover:scale-110 transition-transform">
-                            <span class="arrow absolute transform transition-transform duration-300">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>
-
-                    <div
-                        class="faq-accordion bg-white/60 backdrop-blur-md rounded-[2rem] p-6 pr-8 flex justify-between items-center cursor-pointer hover:bg-white shadow-sm border border-white/40 group">
-                        <h4 class="font-bold text-lg text-gray-900">Is there a warranty on the frame?</h4>
-                        <div
-                            class="w-10 h-10 bg-gray-900 text-white rounded-full flex items-center justify-center relative flex-shrink-0 group-hover:scale-110 transition-transform">
-                            <span class="arrow absolute transform transition-transform duration-300">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>
-
-                    <div
-                        class="faq-accordion bg-white/60 backdrop-blur-md rounded-[2rem] p-6 pr-8 flex justify-between items-center cursor-pointer hover:bg-white shadow-sm border border-white/40 group">
-                        <h4 class="font-bold text-lg text-gray-900">Can I order custom parts or colors?</h4>
-                        <div
-                            class="w-10 h-10 bg-gray-900 text-white rounded-full flex items-center justify-center relative flex-shrink-0 group-hover:scale-110 transition-transform">
-                            <span class="arrow absolute transform transition-transform duration-300">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-                                        d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section 5: Testimonials -->
-    <section class="py-24 px-6 lg:px-12 relative overflow-hidden">
-        <!-- Background subtle patterns -->
-        <div class="absolute inset-0 opacity-[0.03] pointer-events-none"
-            style="background-image: radial-gradient(#000 2px, transparent 2px); background-size: 32px 32px;"></div>
-
-        <!-- Large decorative quote marks in background -->
-        <div class="absolute -left-10 top-0 text-[300px] font-display text-gray-900 opacity-5 leading-none select-none">
-            "</div>
-        <div
-            class="absolute right-10 bottom-0 text-[300px] font-display text-gray-900 opacity-5 leading-none select-none rotate-180">
-            "</div>
-
-        <div class="max-w-7xl mx-auto relative z-10">
-            <!-- Header -->
-            <div class="text-center mb-20">
-                <h2 class="text-5xl font-display font-extrabold text-gray-900 mb-6 tracking-tight">Stories from the
-                    Saddle</h2>
-                <p class="text-xl text-gray-600 font-medium">Real stories from real riders conquering their horizons.
-                </p>
-            </div>
-
-            <!-- Review Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-
-                <!-- Review 1 -->
-                <div
-                    class="bg-white rounded-[2.5rem] p-10 shadow-lg hover:-translate-y-2 transition-transform duration-500 border border-white">
-                    <div class="w-14 h-14 bg-mint/30 rounded-full flex items-center justify-center mb-8">
-                        <svg class="w-6 h-6 text-mint" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M14.017 21v-7.391c0-5.714-4.22-10.518-9.873-10.978v-2.631h-4.144v2.631c-5.653.46-9.873 5.264-9.873 10.978v7.391h23.89z"
-                                transform="translate(10, 1.5)" />
-                        </svg>
-                    </div>
-                    <p class="text-gray-700 mb-10 text-lg leading-relaxed font-medium">"Absolutely love the smooth
-                        handling! Perfect for my 30-minute urban rides, the frame is incredibly light and tackles the
-                        city streets effortlessly."</p>
-
-                    <div class="flex items-center space-x-5 pt-6 border-t border-gray-100">
-                        <img src="https://i.pravatar.cc/150?u=a042581f4e29026024d" alt="Reviewer"
-                            class="w-14 h-14 rounded-full object-cover">
-                        <div class="flex flex-col">
-                            <h4 class="font-bold text-gray-900 text-lg">Sarah M.</h4>
-                            <div class="flex text-yellow-400 text-sm">★★★★★</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Review 2 -->
-                <div
-                    class="bg-white rounded-[2.5rem] p-10 shadow-lg hover:-translate-y-2 transition-transform duration-500 border border-white mt-0 md:mt-8">
-                    <div class="w-14 h-14 bg-sky/30 rounded-full flex items-center justify-center mb-8">
-                        <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M14.017 21v-7.391c0-5.714-4.22-10.518-9.873-10.978v-2.631h-4.144v2.631c-5.653.46-9.873 5.264-9.873 10.978v7.391h23.89z"
-                                transform="translate(10, 1.5)" />
-                        </svg>
-                    </div>
-                    <p class="text-gray-700 mb-10 text-lg leading-relaxed font-medium">"The best mountain adventure bike
-                        I've owned. The suspension handles rocky trails like a dream, and it still feels fast on the
-                        pavement."</p>
-
-                    <div class="flex items-center space-x-5 pt-6 border-t border-gray-100">
-                        <img src="https://i.pravatar.cc/150?u=a04258a2462d826712d" alt="Reviewer"
-                            class="w-14 h-14 rounded-full object-cover">
-                        <div class="flex flex-col">
-                            <h4 class="font-bold text-gray-900 text-lg">Mike T.</h4>
-                            <div class="flex text-yellow-400 text-sm">★★★★★</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Review 3 -->
-                <div
-                    class="bg-white rounded-[2.5rem] p-10 shadow-lg hover:-translate-y-2 transition-transform duration-500 border border-white mt-0 md:-mt-8">
-                    <div class="w-14 h-14 bg-coral/30 rounded-full flex items-center justify-center mb-8">
-                        <svg class="w-6 h-6 text-rose-400" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M14.017 21v-7.391c0-5.714-4.22-10.518-9.873-10.978v-2.631h-4.144v2.631c-5.653.46-9.873 5.264-9.873 10.978v7.391h23.89z"
-                                transform="translate(10, 1.5)" />
-                        </svg>
-                    </div>
-                    <p class="text-gray-700 mb-10 text-lg leading-relaxed font-medium">"Incredible design and comfort
-                        for my daily commute. I arrive at the office feeling energized instead of exhausted. Highly
-                        recommended!"</p>
-
-                    <div class="flex items-center space-x-5 pt-6 border-t border-gray-100">
-                        <img src="https://i.pravatar.cc/150?u=a048581f4e29026701d" alt="Reviewer"
-                            class="w-14 h-14 rounded-full object-cover">
-                        <div class="flex flex-col">
-                            <h4 class="font-bold text-gray-900 text-lg">Elena R.</h4>
-                            <div class="flex text-yellow-400 text-sm">★★★★★</div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Carousel Controls (Visual) -->
-            <div class="flex justify-center mt-12 space-x-4">
-                <button
-                    class="w-14 h-14 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all text-gray-900 hover:-translate-x-1">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7">
-                        </path>
-                    </svg>
-                </button>
-                <button
-                    class="w-14 h-14 rounded-full bg-white shadow-md flex items-center justify-center hover:bg-gray-900 hover:text-white transition-all text-gray-900 hover:translate-x-1">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section 6: Footer -->
-    <footer class="text-gray-800 pt-24 pb-12 px-6 lg:px-12 relative z-10 selection:bg-gray-200">
-
-        <div
-            class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-10 border-b border-gray-800 pb-16">
-
-            <!-- Column 1 -->
-            <div class="space-y-6">
-                <div class="text-3xl font-display font-black tracking-tight flex items-center space-x-3">
-                    <div class="w-10 h-10 rounded-full bg-mint text-gray-900 flex items-center justify-center text-sm">B
-                    </div>
-                    <span>RideCo</span>
-                </div>
-                <div class="text-gray-400 space-y-3 font-medium text-sm leading-relaxed">
-                    <p>123 Cycling Way<br>Bike City, BC 90210</p>
-                    <p class="flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
-                            </path>
-                        </svg>(555) 123-4567</p>
-                    <p class="flex items-center"><svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
-                            </path>
-                        </svg>hello@rideco.com</p>
-                </div>
-            </div>
-
-            <!-- Column 2 -->
-            <div>
-                <h4 class="font-display font-bold text-xl mb-8 tracking-wide">Opening Hours</h4>
-                <div class="text-gray-400 space-y-4 font-medium text-sm">
-                    <div class="flex justify-between border-b border-gray-800 pb-2">
-                        <span>Mon - Fri</span>
-                        <span class="text-white">9:00 AM - 7:00 PM</span>
-                    </div>
-                    <div class="flex justify-between border-b border-gray-800 pb-2">
-                        <span>Sat - Sun</span>
-                        <span class="text-mint">10:00 AM - 5:00 PM</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Column 3 -->
-            <div>
-                <h4 class="font-display font-bold text-xl mb-8 tracking-wide">Quick Links</h4>
-                <ul class="space-y-4 font-medium text-sm">
-                    <li><a href="#"
-                            class="text-gray-400 hover:text-white hover:translate-x-1 inline-block transition-all">Home</a>
-                    </li>
-                    <li><a href="#"
-                            class="text-gray-400 hover:text-white hover:translate-x-1 inline-block transition-all">Models</a>
-                    </li>
-                    <li><a href="#"
-                            class="text-gray-400 hover:text-white hover:translate-x-1 inline-block transition-all">Contact
-                            Us</a></li>
-                    <li><a href="#"
-                            class="text-mint hover:text-white hover:translate-x-1 inline-block transition-all">Order
-                            Online →</a></li>
-                </ul>
-            </div>
-
-            <!-- Column 4 -->
-            <div>
-                <h4 class="font-display font-bold text-xl mb-8 tracking-wide">Follow Us</h4>
-                <div class="flex space-x-4 mb-8">
-                    <a href="#"
-                        class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center hover:bg-mint hover:text-gray-900 transition-all text-white"><svg
-                            class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                        </svg></a>
-                    <a href="#"
-                        class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center hover:bg-sky hover:text-gray-900 transition-all text-white"><svg
-                            class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                        </svg></a>
-                    <a href="#"
-                        class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center hover:bg-white hover:text-gray-900 transition-all text-white"><svg
-                            class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
-                        </svg></a>
-                </div>
-            </div>
-        </div>
-
-        <div
-            class="max-w-7xl mx-auto pt-8 flex flex-col md:flex-row justify-between items-center text-gray-400 text-sm font-medium">
-            <p>Copyright © 2026 RideCo. All rights reserved.</p>
-            <p class="mt-4 md:mt-0 hover:text-white cursor-pointer transition-colors">@yourbrand</p>
-        </div>
-    </footer>
-
+        })();
+    </script>
 </body>
 
 </html>
